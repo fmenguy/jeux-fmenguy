@@ -3,3 +3,4 @@
 # Cloudflare ajoute devant son propre bloc (robots d'entraînement d'IA bloqués).
 User-agent: *
 Allow: /
+Sitemap: https://jeux.fmenguy.fr/sitemap.xml
