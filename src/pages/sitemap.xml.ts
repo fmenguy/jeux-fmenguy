@@ -11,7 +11,7 @@ const STATIQUES = ['/fda/', '/orbique/', '/eryndor/', '/ecosim/ecosystem'];
 export const GET: APIRoute = () => {
   const pages = Object.keys(import.meta.glob('./**/*.astro'))
     .map((f) => f.replace(/^\.\//, '/').replace(/\.astro$/, '').replace(/(^|\/)index$/, '$1'))
-    .filter((p) => p !== '/404' && !p.includes('['))
+    .filter((p) => p !== '/404' && !p.includes('[') && !p.startsWith('/strates/recette'))
     .map((p) => (p.endsWith('/') ? p : `${p}/`));
 
   const urls = [...new Set([...pages, ...STATIQUES])].sort();

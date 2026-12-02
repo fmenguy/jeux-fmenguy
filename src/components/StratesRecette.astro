@@ -1,0 +1,218 @@
+---
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{title} · Strates, tests en jeu</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style is:global>
+    :root {
+      --fond: #1b1914; --panneau: #221e18; --panneau2: #2b261e; --bord: #3d352a;
+      --creme: #ede3cc; --attenue: #b9ad91; --discret: #7f7562;
+      --or: #d4b870; --or2: #a88d4a; --ok: #8fb573; --defaut: #d98a6a;
+      --serif: 'Fraunces', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--fond); color: var(--creme); font: 15px/1.6 var(--sans); }
+    a { color: var(--or); }
+    a:hover { color: var(--creme); }
+    .page { max-width: 880px; margin: 0 auto; padding: 32px 22px 80px; }
+    .fil { font: 12px var(--mono); color: var(--discret); margin-bottom: 22px; }
+    .fil a { color: var(--attenue); text-decoration: none; }
+    h1 { font: 600 34px/1.2 var(--serif); margin: 0 0 8px; letter-spacing: -.01em; }
+    h2 { font: 600 22px/1.3 var(--serif); margin: 36px 0 12px; }
+    h3 { font: 600 19px/1.3 var(--serif); margin: 0; }
+    .chapeau { color: var(--attenue); margin: 0 0 24px; max-width: 62ch; }
+    .mono, .chiffre { font-family: var(--mono); }
+    .encadre { background: var(--panneau); border: 1px solid var(--bord); border-radius: 6px; padding: 16px 18px; margin: 16px 0; }
+    .encadre ol, .encadre ul { margin: 6px 0 0; padding-left: 20px; }
+    .boutons { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    .bouton { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 5px; border: 1px solid var(--or2); background: transparent; color: var(--or); font: 500 14px var(--sans); text-decoration: none; cursor: pointer; }
+    .bouton:hover { background: var(--panneau2); color: var(--creme); }
+    .bouton--plein { background: var(--or); color: #1b1914; border-color: var(--or); }
+    .bouton--plein:hover { background: #e3cb8a; color: #1b1914; }
+    .sessions { display: grid; gap: 12px; margin: 14px 0; padding: 0; list-style: none; }
+    .session { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; background: var(--panneau); border: 1px solid var(--bord); border-radius: 6px; padding: 16px 18px; text-decoration: none; color: var(--creme); }
+    .session:hover { border-color: var(--or2); background: var(--panneau2); color: var(--creme); }
+    .session p { grid-column: 1 / -1; margin: 0; color: var(--attenue); font-size: 14px; }
+    .session .compte { font: 12px var(--mono); color: var(--discret); white-space: nowrap; }
+    .fiche { background: var(--panneau); border: 1px solid var(--bord); border-radius: 6px; padding: 18px 20px; margin: 18px 0; }
+    .fiche[data-etat="ok"] { border-left: 3px solid var(--ok); }
+    .fiche[data-etat="defaut"] { border-left: 3px solid var(--defaut); }
+    .fiche-tete { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    .meta { font: 12px var(--mono); color: var(--discret); }
+    .fiche h4 { font: 600 12px var(--sans); text-transform: none; color: var(--or); margin: 14px 0 4px; letter-spacing: .02em; }
+    .fiche p { margin: 4px 0; }
+    .fiche ol, .fiche ul { margin: 4px 0; padding-left: 20px; }
+    .fiche li { margin: 2px 0; }
+    .partie { background: var(--panneau2); border-radius: 4px; padding: 8px 12px; margin-top: 4px; }
+    .ressenti { color: var(--creme); font-style: italic; }
+    .retour { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--bord); }
+    .etats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .etats label { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--bord); border-radius: 4px; font-size: 13px; cursor: pointer; color: var(--attenue); }
+    .etats input { accent-color: var(--or); margin: 0; }
+    .etats label:has(input:checked) { border-color: var(--or2); color: var(--creme); background: var(--panneau2); }
+    textarea { width: 100%; min-height: 70px; background: var(--fond); color: var(--creme); border: 1px solid var(--bord); border-radius: 4px; padding: 8px 10px; font: 14px/1.5 var(--sans); resize: vertical; }
+    textarea:focus { outline: 1px solid var(--or2); }
+    .sources { font: 11px var(--mono); color: var(--discret); margin-top: 10px; }
+    .avertissement { color: var(--defaut); }
+    .message { font: 12px var(--mono); color: var(--ok); min-height: 1.4em; }
+    .connexion { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .connexion input, .commenter input { background: var(--fond); color: var(--creme); border: 1px solid var(--bord); border-radius: 4px; padding: 8px 10px; font: 14px var(--sans); }
+    .connexion input { font-family: var(--mono); min-width: 220px; }
+    .statut { font: 12px var(--mono); color: var(--discret); }
+    .statut.ok { color: var(--ok); }
+    .statut.erreur { color: var(--defaut); }
+    .fil-commentaires { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+    .commentaire { background: var(--panneau2); border-radius: 4px; padding: 8px 12px; }
+    .commentaire .qui { font: 12px var(--mono); color: var(--attenue); display: flex; justify-content: space-between; gap: 10px; }
+    .commentaire p { margin: 4px 0 0; white-space: pre-wrap; }
+    .commentaire button { background: none; border: 0; color: var(--discret); font: 12px var(--mono); cursor: pointer; padding: 0; }
+    .commentaire button:hover { color: var(--defaut); }
+    .commenter { display: grid; gap: 8px; margin-top: 10px; }
+    .commenter .ligne { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .commenter input { width: 160px; }
+    [data-verrou] .retour { opacity: .45; pointer-events: none; }
+    footer { margin-top: 48px; font: 12px var(--mono); color: var(--discret); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="encadre" id="acces" hidden>
+      <form class="connexion" id="form-code">
+        <label for="code-testeur"><strong>Code testeur</strong></label>
+        <input id="code-testeur" autocomplete="off" spellcheck="false" placeholder="mot-0000-mot" />
+        <button class="bouton bouton--plein" type="submit">Entrer</button>
+        <span class="statut" id="statut-code"></span>
+      </form>
+      <p class="meta">Il ouvre la lecture et l'écriture des retours. Il reste mémorisé dans ce navigateur.</p>
+    </div>
+    <slot />
+    <footer>Strates · tests en jeu des testeurs · retours enregistrés en ligne · page non référencée</footer>
+  </main>
+  <script is:inline>
+    (() => {
+      const API = '/api/strates-recette'
+      const cleCode = 'strates-recette:code'
+      const cleNom = 'strates-recette:nom'
+      const local = { get: k => { try { return localStorage.getItem(k) || '' } catch { return '' } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } }
+      let code = local.get(cleCode)
+      let fiches = {}
+      const acces = document.getElementById('acces')
+      const statutCode = document.getElementById('statut-code')
+      const dateCourte = iso => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+
+      async function appeler(methode, corps) {
+        const reponse = await fetch(API, { method: methode, headers: { 'Content-Type': 'application/json', 'X-Code-Testeur': code }, body: corps ? JSON.stringify(corps) : undefined })
+        if (reponse.status === 401) { verrouiller('Code refusé.'); throw new Error('code') }
+        if (!reponse.ok) throw new Error('serveur ' + reponse.status)
+        return reponse.json()
+      }
+
+      function verrouiller(message) {
+        acces.hidden = false
+        document.body.dataset.verrou = ''
+        statutCode.textContent = message || ''
+        statutCode.className = 'statut' + (message ? ' erreur' : '')
+      }
+
+      function rendreFiche(fiche) {
+        const id = fiche.dataset.id
+        const d = fiches[id] || { etat: '', commentaires: [] }
+        fiche.dataset.etat = d.etat || ''
+        fiche.querySelectorAll('input[type=radio]').forEach(r => { r.checked = r.value === d.etat })
+        const liste = fiche.querySelector('.fil-commentaires')
+        liste.replaceChildren(...d.commentaires.map(c => {
+          const li = document.createElement('li')
+          li.className = 'commentaire'
+          const qui = document.createElement('div')
+          qui.className = 'qui'
+          const nom = document.createElement('span')
+          nom.textContent = `${c.auteur} · ${dateCourte(c.le)}`
+          const suppr = document.createElement('button')
+          suppr.type = 'button'
+          suppr.textContent = 'supprimer'
+          suppr.addEventListener('click', async () => {
+            if (!confirm('Supprimer ce commentaire ?')) return
+            fiches[id] = (await appeler('POST', { fiche: id, action: 'supprimer', id: c.id })).fiche
+            rendreFiche(fiche)
+          })
+          qui.append(nom, suppr)
+          const texte = document.createElement('p')
+          texte.textContent = c.texte
+          li.append(qui, texte)
+          return li
+        }))
+      }
+
+      function rendreComptes() {
+        document.querySelectorAll('[data-compte]').forEach(el => {
+          const ids = el.dataset.compte.split(',')
+          const faits = ids.filter(id => fiches[id]?.etat && fiches[id].etat !== 'pas-teste').length
+          const notes = ids.reduce((n, id) => n + (fiches[id]?.commentaires?.length || 0), 0)
+          el.textContent = `${faits} / ${ids.length} testés · ${notes} commentaire${notes > 1 ? 's' : ''}`
+        })
+      }
+
+      async function charger() {
+        if (!code) { verrouiller(); return }
+        try {
+          fiches = (await appeler('GET')).fiches
+          acces.hidden = true
+          delete document.body.dataset.verrou
+          document.querySelectorAll('.fiche[data-id]').forEach(rendreFiche)
+          rendreComptes()
+        } catch (e) {
+          if (e.message !== 'code') verrouiller('Serveur injoignable, réessaie dans un instant.')
+        }
+      }
+
+      document.getElementById('form-code').addEventListener('submit', e => {
+        e.preventDefault()
+        code = document.getElementById('code-testeur').value.trim().toLowerCase()
+        local.set(cleCode, code)
+        statutCode.textContent = 'Vérification…'
+        statutCode.className = 'statut'
+        charger()
+      })
+
+      document.querySelectorAll('.fiche[data-id]').forEach(fiche => {
+        const id = fiche.dataset.id
+        const statut = fiche.querySelector('.statut')
+        const signaler = (texte, classe) => { statut.textContent = texte; statut.className = 'statut ' + (classe || '') }
+        fiche.querySelectorAll('input[type=radio]').forEach(r => r.addEventListener('change', async () => {
+          signaler('Enregistrement…')
+          try { fiches[id] = (await appeler('POST', { fiche: id, action: 'etat', etat: r.value })).fiche; rendreFiche(fiche); signaler('État enregistré.', 'ok') }
+          catch { signaler('Échec, réessaie.', 'erreur') }
+        }))
+        const nom = fiche.querySelector('input[name=auteur]')
+        nom.value = local.get(cleNom) || 'François'
+        fiche.querySelector('form.commenter').addEventListener('submit', async e => {
+          e.preventDefault()
+          const zone = fiche.querySelector('textarea')
+          if (!zone.value.trim()) return
+          local.set(cleNom, nom.value.trim())
+          signaler('Publication…')
+          try {
+            fiches[id] = (await appeler('POST', { fiche: id, action: 'commenter', auteur: nom.value, texte: zone.value })).fiche
+            zone.value = ''
+            rendreFiche(fiche)
+            signaler('Commentaire enregistré.', 'ok')
+          } catch { signaler('Échec, ton texte est gardé, réessaie.', 'erreur') }
+        })
+      })
+
+      charger()
+    })()
+  </script>
+</body>
+</html>

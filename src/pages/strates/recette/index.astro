@@ -1,0 +1,43 @@
+---
+import Recette from '../../../components/StratesRecette.astro';
+import donnees from '../../../data/strates-recette.json';
+const dateMaj = new Date(donnees.maj).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Recette title="Sessions de test" description="Sessions courtes pour valider en jeu les dernières livraisons de Strates.">
+  <div class="fil"><a href="/">jeux.fmenguy.fr</a> / strates / tests en jeu</div>
+  <h1>Strates, tests en jeu</h1>
+  <p class="chapeau">Des sessions d'environ un quart d'heure, chacune jouable seule pendant une pause. Chaque fiche dit quelle partie ouvrir, quoi faire et quoi regarder, avec un état à cocher et un fil de commentaires enregistrés en ligne.</p>
+
+  <div class="encadre">
+    <strong>Avant de commencer</strong>
+    <ol>
+      <li>Ouvre la <a href="https://testeurs.strates-fmenguy.pages.dev/">version complète des testeurs</a> (connexion par un code reçu par courriel).</li>
+      {donnees.ouvrirRecette && <li set:html={donnees.ouvrirRecette} />}
+      <li>Joue en 1920 x 1080 si possible, sinon note la taille de l'écran dans tes remarques.</li>
+    </ol>
+  </div>
+
+  <h2>Sessions</h2>
+  <ul class="sessions">
+    {donnees.sessions.map(s => (
+      <li>
+        <a class="session" href={`/strates/recette/${s.id}/`}>
+          <h3>{s.titre}</h3>
+          <span class="compte" data-compte={s.fiches.map(f => f.id).join(',')}>{s.fiches.length} fiches</span>
+          <p><span class="chiffre">{s.duree} min</span> · {s.resume}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {donnees.horsLigne?.length > 0 && (
+    <div class="encadre">
+      <strong>Pas testable en ligne pour l'instant</strong>
+      <ul>{donnees.horsLigne.map(t => <li>{t}</li>)}</ul>
+    </div>
+  )}
+
+  <h2>Tes retours</h2>
+  <p>Chaque état coché et chaque commentaire publié est enregistré en ligne aussitôt, et se retrouve depuis n'importe quel ordinateur avec le code testeur. Claude les lit directement, rien à exporter.</p>
+  <p class="meta">Livraisons couvertes : {donnees.livraisons} · mise à jour le {dateMaj}</p>
+</Recette>

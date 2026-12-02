@@ -1,0 +1,274 @@
+{
+  "maj": "2026-12-02",
+  "livraisons": "30 novembre et 1er décembre 2026",
+  "ouvrirRecette": "Pour les parties de recette, ouvre le jeu par <a href=\"https://testeurs.strates-fmenguy.pages.dev/game.html?recette=1\">game.html?recette=1</a>, puis l'engrenage en haut (« Réglages et sauvegardes »), bouton <strong>Parties de recette</strong>. Repère la ligne (axe) et la colonne (âge), choisis le scénario dans le menu de la case s'il y en a plusieurs, puis <strong>Joueur</strong>. La partie remplace celle du navigateur et démarre en pause : Espace pour reprendre.",
+  "horsLigne": [
+    "Écran « Le village ne peut plus avancer » : aucune partie ne peut le provoquer, et les recettes en sont exemptées. Seul contrôle possible : il ne doit jamais surgir sur une partie saine.",
+    "Âge industriel plus tardif en Exigeant : c'est une mesure de machine sur un parcours entier, elle ne tient pas dans une pause."
+  ],
+  "sessions": [
+    {
+      "id": "ile-reprises-tresor",
+      "titre": "Île, points de reprise et Trésor",
+      "duree": 16,
+      "resume": "Une partie neuve pour l'île aléatoire et les points de reprise, puis une recette pour le Trésor plein. Garde un œil sur l'écran de perdition : il ne doit jamais apparaître.",
+      "fiches": [
+        {
+          "id": "ile-aleatoire",
+          "titre": "Une île différente à chaque partie",
+          "livre": "30/11",
+          "duree": 5,
+          "change": "Une nouvelle île tire une graine au hasard, affichée dans les réglages. On peut saisir une graine pour retrouver exactement la même île.",
+          "partie": "Partie neuve, Paisible, carte « Équilibré » (choisie par défaut).",
+          "etapes": [
+            "Réglages, onglet Sauvegardes, <strong>Nouvelle île</strong>. La fenêtre « Une autre histoire ? » s'ouvre.",
+            "Laisse « Graine (facultatif) » vide, <strong>Nouvelle partie</strong>. Dans Réglages, onglet Partie, note la ligne « Graine : N ».",
+            "Regarde les arbres et les pierres autour du Foyer.",
+            "Refais <strong>Nouvelle île</strong> champ vide, note la nouvelle graine et compare.",
+            "Refais <strong>Nouvelle île</strong> en tapant la première graine : tu dois retrouver l'île de l'étape 3."
+          ],
+          "attendu": [
+            "Deux graines différentes donnent des ressources réparties autrement.",
+            "La même graine redonne exactement les mêmes ressources.",
+            "Le contour et le relief de l'île ne changent pas : c'est voulu, seules les ressources et les gisements varient."
+          ],
+          "ressenti": "Les îles se ressemblent-elles trop pour donner envie de rejouer ?",
+          "sources": ["EVO-221", "site/world-seed-view.js", "docs/systemes/TYPES-DE-CARTE.md"]
+        },
+        {
+          "id": "points-de-reprise",
+          "titre": "Enregistrer un point de reprise, puis revenir en arrière",
+          "livre": "30/11",
+          "duree": 6,
+          "change": "On garde des points nommés, et le jeu garde seul un point par âge et des points par saison. « Reprendre ici » crée une nouvelle colonie ou remplace la partie, après confirmation.",
+          "partie": "La partie neuve de la fiche précédente. Réglages, Sauvegardes, ligne « Points de reprise », bouton <strong>Ouvrir</strong>.",
+          "etapes": [
+            "Dans « Nom bref », tape « Départ » puis <strong>Enregistrer</strong> : le point apparaît dans « Mes points ».",
+            "Ferme, joue une minute (pose un bâtiment par exemple), rouvre « Points de reprise ».",
+            "Sur « Départ », <strong>Reprendre ici</strong>, puis « Remplacer cette partie » et « Confirmer le remplacement ».",
+            "Vérifie que la partie est revenue à l'état du point, puis rouvre le panneau : un point « Avant reprise » est apparu.",
+            "Facultatif : laisse passer une saison, la colonne « Saisons » liste « Printemps, an 1 », « Été, an 1 »…"
+          ],
+          "attendu": [
+            "Textes lisibles, aucune barre de défilement dans le panneau.",
+            "Le menu « Point à remplacer » (à partir de trois points nommés) n'est pas tronqué.",
+            "« Avant reprise » permet d'annuler le remplacement."
+          ],
+          "ressenti": "Le panneau se comprend-il sans explication ? « Strates », « Saisons » et « Mes points » sont-ils clairs ?",
+          "sources": ["EVO-227.1 à 227.3", "BUG-199", "BUG-200", "site/reprises-view.js"]
+        },
+        {
+          "id": "tresor-plein",
+          "titre": "Le Comptoir dit pourquoi les ventes sont bloquées",
+          "livre": "30/11",
+          "duree": 5,
+          "change": "Quand le trésor est plein, un repère « Trésor plein, ventes suspendues » apparaît au-dessus du Comptoir et dans son panneau, et les ouvriers qui attendent en donnent la cause.",
+          "partie": "Parties de recette, ligne <strong>Production</strong>, colonne <strong>Moderne</strong>, scénario « Trésor plein », <strong>Joueur</strong>.",
+          "etapes": [
+            "Repère le bouton « Trésor plein, ventes suspendues » au-dessus du Comptoir.",
+            "Clique dessus : la fiche du Comptoir s'ouvre avec la même phrase près de la caisse et le nombre de florins.",
+            "Ouvre l'Atelier du verrier : le verrier affiche « La réserve est pleine. Dépensez des florins au Comptoir pour reprendre les ventes. » avec une action vers le Comptoir.",
+            "Dans ACHATS, « Acheter une matière… », ajoute la pierre et monte la quantité avec « + », puis reprends le temps.",
+            "Laisse tourner quelques secondes."
+          ],
+          "attendu": [
+            "Les achats libèrent la caisse, le repère disparaît.",
+            "Les ventes de verre reprennent et le verrier cesse d'attendre."
+          ],
+          "ressenti": "La cause se comprend-elle sans lire de documentation ?",
+          "avertissement": "Le nombre de clics « + » nécessaires n'est pas connu : ajuste à l'œil.",
+          "sources": ["EVO-222", "site/trade-signal-view.js", "docs/systemes/COMPTOIR.md"]
+        }
+      ]
+    },
+    {
+      "id": "rail-voiture-passagers",
+      "titre": "Rail, voiture et passagers",
+      "duree": 15,
+      "resume": "Les travailleurs montent dans le convoi et la voiture quand c'est plus rapide qu'à pied. Et ton ressenti sur les vitesses et l'essence.",
+      "fiches": [
+        {
+          "id": "passagers-convoi",
+          "titre": "Le bâtisseur monte dans le train",
+          "livre": "01/12",
+          "duree": 6,
+          "change": "Un travailleur dont le chantier est loin monte dans le convoi quand c'est plus rapide qu'à pied. Le convoi part plein, sans autre inscrit, ou après 5 secondes au plus, et le colon reprend sa tâche à la descente.",
+          "partie": "Parties de recette, ligne <strong>Transport terrestre</strong>, colonne <strong>Industriel</strong>, scénario « Portée et gares », <strong>Joueur</strong>.",
+          "etapes": [
+            "Reprends le temps : le convoi est déjà en route avec un colon à bord, vers un jardin près de la gare d'arrivée.",
+            "Sélectionne le convoi : « 1 passager sur 12 », le nom au survol.",
+            "Clique sur le passager : sa fiche dit « En convoi vers le chantier d'un jardin » ou approchant.",
+            "Suis le convoi : le passager n'est pas au sol pendant le trajet, descend à la gare et finit le jardin à pied."
+          ],
+          "attendu": [
+            "Le colon ne marche pas seul pendant que le train roule à vide.",
+            "Il arrive plus vite qu'à pied."
+          ],
+          "ressenti": "Le convoi paraît-il trop rapide, trop lent, ou juste ?",
+          "sources": ["EVO-228.8a", "EVO-228.8b", "docs/conception/PASSAGERS-TRAIN-VOITURE.md"]
+        },
+        {
+          "id": "gare-des-pommiers",
+          "titre": "Gare des Pommiers",
+          "livre": "01/12",
+          "duree": 2,
+          "change": "« Gare de Les Pommiers » s'écrit désormais « Gare des Pommiers » (et « Gare du Verger »).",
+          "partie": "La même partie, « Portée et gares » : le second village s'appelle Les Pommiers.",
+          "etapes": [
+            "Clique sur la Gare du village Les Pommiers.",
+            "Lis le titre de la fiche et la ligne « reliée par la voie ».",
+            "Clique sur l'autre Gare et lis le nom de la liaison."
+          ],
+          "attendu": ["On lit « Gare des Pommiers », jamais « Gare de Les Pommiers »."],
+          "sources": ["BUG-202"]
+        },
+        {
+          "id": "passagers-voiture",
+          "titre": "Trois bâtisseurs partent en voiture",
+          "livre": "01/12",
+          "duree": 4,
+          "change": "Comme le convoi, la voiture emmène jusqu'à trois travailleurs, et leur fiche dit « En voiture vers… ».",
+          "partie": "Parties de recette, ligne <strong>Transport terrestre</strong>, colonne <strong>Moderne</strong>, scénario « Portée et voiture », <strong>Joueur</strong>.",
+          "etapes": [
+            "Reprends le temps : la voiture est partie du garage avec trois bâtisseurs vers un jardin.",
+            "Sélectionne la voiture ou l'Atelier mécanique : « 3 passagers sur 3 », les noms au survol.",
+            "Clique sur un bâtisseur : « En voiture vers le chantier d'un jardin ».",
+            "Suis la voiture jusqu'à la descente, puis regarde les bâtisseurs finir à pied."
+          ],
+          "attendu": [
+            "Les passagers disparaissent du sol pendant le trajet.",
+            "Ils descendent au bord de la route la plus proche du chantier et construisent."
+          ],
+          "ressenti": "La voiture va-t-elle assez vite pour valoir le détour ?",
+          "sources": ["EVO-228.8a", "EVO-228.8b"]
+        },
+        {
+          "id": "vitesses-essence",
+          "titre": "Vitesses et essence",
+          "livre": "01/12",
+          "duree": 4,
+          "change": "Vitesses recalibrées, à ajuster en jouant : un colon marche à 2 cases par seconde, le convoi à 6, la voiture à vapeur à 4, la voiture à essence à 5 (20 % de plus sur goudron). Chargement du convoi 3 s au lieu de 12, attente au départ 5 s au plus au lieu de 20.",
+          "partie": "Parties de recette, ligne <strong>Production</strong>, colonne <strong>Moderne</strong>, scénario « Pétrole et essence », <strong>Joueur</strong>.",
+          "etapes": [
+            "Pendant les deux fiches précédentes, compare à l'œil convoi, voiture et colon à pied.",
+            "Charge « Pétrole et essence », lance la voiture depuis le garage et suis-la sur le goudron (route sombre).",
+            "Regarde l'essence baisser dans la barre de ressources : 1 essence par aller-retour."
+          ],
+          "attendu": [
+            "Les véhicules battent nettement la marche sur les longs trajets.",
+            "La voiture va plus vite sur goudron que sur terre."
+          ],
+          "ressenti": "Les véhicules vont-ils trop vite, trop lentement, ou juste ? L'essence est-elle trop chère ou trop abondante ?",
+          "sources": ["docs/conception/PASSAGERS-TRAIN-VOITURE.md", "site/content/cars.json", "site/content/petroleum.json"]
+        }
+      ]
+    },
+    {
+      "id": "guide-talus-navette",
+      "titre": "Guide des transports, talus et navette",
+      "duree": 15,
+      "resume": "La ligne Déplacements et la page Transports du Guide, les routes qui descendent un vrai talus, et la navette qui ne porte plus que des passagers.",
+      "fiches": [
+        {
+          "id": "deplacements-guide",
+          "titre": "Comprendre la portée et les transports",
+          "livre": "01/12",
+          "duree": 5,
+          "change": "La fiche du Foyer a une ligne « Déplacements » avec la portée actuelle et la suivante, et le Guide gagne une page « Transports ».",
+          "partie": "Parties de recette, ligne <strong>Transport terrestre</strong>, colonne <strong>Industriel</strong>, scénario « Portée et macadam », <strong>Joueur</strong>.",
+          "etapes": [
+            "Sélectionne le Foyer, lis la ligne « Déplacements » (par exemple « 28 → 40 cases ») et survole-la pour le détail.",
+            "Ouvre le Guide (icône ?), page <strong>Transports</strong> : trois colonnes « Aller plus vite », « Travailler plus loin », « Voyager », âges atteints seulement.",
+            "Ouvre aussi « Le chemin de fer » et « La voiture à vapeur » : on y parle de passagers, plus de fret.",
+            "Contre-épreuve : charge « Premiers foyers » (colonne Pierre), la ligne « Déplacements » n'existe pas."
+          ],
+          "attendu": [
+            "La ligne correspond à la portée réelle du village.",
+            "Le Guide cache les âges pas encore atteints."
+          ],
+          "ressenti": "« Déplacements » et la page « Transports » expliquent-ils clairement comment travailler plus loin ?",
+          "avertissement": "La bulle « Un village travaille désormais à N cases… » ne se provoque pas à coup sûr en recette : si tu la vois passer, dis-le.",
+          "sources": ["EVO-229", "site/transport-view.js", "site/help.js"]
+        },
+        {
+          "id": "talus-routes",
+          "titre": "Les routes descendent un vrai talus",
+          "livre": "30/11",
+          "duree": 5,
+          "change": "Les marches du terrain deviennent des talus en roche stratifiée, que les routes descendent en pente douce au lieu d'une dalle posée sur le vide. Mur de soutènement là où un bâtiment touche la marche, falaise au-delà de deux niveaux.",
+          "partie": "Parties de recette, ligne <strong>Village et habitants</strong>, colonne <strong>Moderne</strong>, scénario « Village relié », <strong>Joueur</strong>. Puis « Début de la Renaissance » et « Premiers foyers » pour comparer.",
+          "etapes": [
+            "Cherche le relief à une dizaine de cases du Foyer (vers la case 3, -7) en déplaçant la vue à la main.",
+            "Observe une route qui franchit une marche : pente pleine, sans trou dessous.",
+            "Tourne la caméra pour voir les quatre côtés.",
+            "Clique sur un habitant qui passe sur le talus : ses pieds et l'anneau suivent la pente."
+          ],
+          "attendu": [
+            "Aucune dalle qui flotte, des flancs fermés.",
+            "Des plateaux plats sous les bâtiments, des habitants posés sur la surface."
+          ],
+          "ressenti": "Les terrasses sont-elles plus belles que les anciennes marches ? Un à-coup en bougeant la caméra ?",
+          "sources": ["EVO-223", "EVO-224", "EVO-224.1", "BUG-197"]
+        },
+        {
+          "id": "navette-sans-fret",
+          "titre": "La navette ne porte plus que des passagers",
+          "livre": "30/11",
+          "duree": 4,
+          "change": "La navette ne transporte plus de marchandises, comme le train et la voiture. Lancement et satellite se paient avec la réserve commune.",
+          "partie": "Parties de recette, ligne <strong>Air</strong>, colonne <strong>Spatial</strong>, scénario « Navettes dans le village », <strong>Joueur</strong>.",
+          "etapes": [
+            "Sélectionne une Station de navette, puis <strong>Navettes rapides</strong>.",
+            "Cherche un onglet ou un bouton de fret : il ne doit pas exister, seuls la course de passagers et « Envoyer à vide » restent.",
+            "Lis la description de la station (« Six passagers par course… »).",
+            "Facultatif : charge « Navette et satellite » (même case) et vérifie que le satellite se prépare avec la réserve commune."
+          ],
+          "attendu": ["Aucun fret proposé, plus aucune mention de « vingt unités de fret »."],
+          "ressenti": "Manque-t-il quelque chose depuis le retrait du fret ?",
+          "sources": ["EVO-228.7", "docs/systemes/NAVETTES-RAPIDES.md"]
+        }
+      ]
+    },
+    {
+      "id": "facultatif",
+      "titre": "Facultatif : embarquement et saisons",
+      "duree": 10,
+      "resume": "Deux vérifications plus longues, si tu as un peu plus de temps.",
+      "fiches": [
+        {
+          "id": "sauvegarde-embarquement",
+          "titre": "Sauvegarder pendant que l'équipage marche vers le port",
+          "livre": "01/12",
+          "duree": 6,
+          "change": "Quand un colon sans métier complétait l'équipage d'un navire, la sauvegarde (automatique comprise) était refusée tant qu'il marchait vers le port. Elle passe désormais.",
+          "partie": "Parties de recette, ligne <strong>Production</strong>, colonne <strong>Moderne</strong>, scénario « Pétrole des îles », <strong>Joueur</strong>.",
+          "etapes": [
+            "Arrête la route commerciale du port.",
+            "Libère un bûcheron depuis sa fiche (il devient sans métier).",
+            "Au Port, choisis une destination et <strong>Préparer le départ</strong>, en laissant l'équipage inclure ce colon.",
+            "Pendant que l'équipage marche vers le port, clique sur la disquette (« Sauvegarder »).",
+            "Reprends : le navire doit partir."
+          ],
+          "attendu": ["Aucun message de sauvegarde refusée, le navire part normalement."],
+          "avertissement": "Scénario long et pas garanti : le jeu peut choisir un autre équipier. Si tu n'y arrives pas en 6 minutes, coche « Pas testé ».",
+          "sources": ["BUG-205", "site/persistence.js"]
+        },
+        {
+          "id": "reprises-saisons",
+          "titre": "Les points de reprise des saisons",
+          "livre": "30/11",
+          "duree": 4,
+          "change": "Le jeu garde seul trois points saisonniers et un point par âge atteint.",
+          "partie": "Ta partie neuve de la première session, ou une nouvelle.",
+          "etapes": [
+            "Accélère le temps jusqu'à changer de saison.",
+            "Ouvre « Points de reprise » : la colonne « Saisons » liste les points du plus récent au plus ancien.",
+            "Reprends depuis un point saisonnier et vérifie la saison et les réserves."
+          ],
+          "attendu": ["Les points saisonniers apparaissent seuls et rechargent la bonne saison."],
+          "sources": ["EVO-227.2", "docs/systemes/REPRISES-AUTOMATIQUES.md"]
+        }
+      ]
+    }
+  ]
+}

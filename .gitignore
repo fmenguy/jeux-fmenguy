@@ -36,3 +36,4 @@ deploy.log
 
 # Assets sources bruts (packs Kenney non renommés — exports dans public/)
 dev-dist/
+.wrangler/

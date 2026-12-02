@@ -1,0 +1,56 @@
+---
+import Recette from '../../../components/StratesRecette.astro';
+import donnees from '../../../data/strates-recette.json';
+
+export function getStaticPaths() {
+  return donnees.sessions.map((session, rang) => ({ params: { session: session.id }, props: { session, rang } }));
+}
+
+const { session, rang } = Astro.props;
+const suivante = donnees.sessions[rang + 1];
+---
+<Recette title={session.titre} description={session.resume}>
+  <div class="fil"><a href="/">jeux.fmenguy.fr</a> / <a href="/strates/recette/">strates / tests en jeu</a> / session {rang + 1}</div>
+  <h1>{session.titre}</h1>
+  <p class="chapeau"><span class="chiffre">{session.duree} min</span> · {session.resume}</p>
+
+  {session.fiches.map((f, i) => (
+    <article class="fiche" data-id={f.id}>
+      <div class="fiche-tete">
+        <h3>{i + 1}. {f.titre}</h3>
+        <span class="meta">{f.livre ? `livré le ${f.livre} · ` : ''}{f.duree} min</span>
+      </div>
+      <p>{f.change}</p>
+      <h4>Partie à ouvrir</h4>
+      <div class="partie" set:html={f.partie} />
+      <h4>Étapes</h4>
+      <ol>{f.etapes.map(e => <li set:html={e} />)}</ol>
+      <h4>Ce que tu dois voir</h4>
+      <ul>{f.attendu.map(a => <li set:html={a} />)}</ul>
+      {f.ressenti && (<><h4>Ton ressenti</h4><p class="ressenti">{f.ressenti}</p></>)}
+      {f.avertissement && <p class="avertissement">{f.avertissement}</p>}
+      <div class="retour">
+        <div class="etats">
+          <label><input type="radio" name={`etat-${f.id}`} value="ok" /> OK</label>
+          <label><input type="radio" name={`etat-${f.id}`} value="defaut" /> Défaut</label>
+          <label><input type="radio" name={`etat-${f.id}`} value="pas-teste" /> Pas testé</label>
+        </div>
+        <ul class="fil-commentaires"></ul>
+        <form class="commenter">
+          <textarea aria-label={`Commentaire sur ${f.titre}`} placeholder="Ce que tu as vu, ressenti, ce qui cloche"></textarea>
+          <div class="ligne">
+            <input name="auteur" aria-label="Ton prénom" maxlength="40" />
+            <button class="bouton" type="submit">Publier le commentaire</button>
+            <span class="statut" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+      {f.sources?.length > 0 && <div class="sources">{f.sources.join(' · ')}</div>}
+    </article>
+  ))}
+
+  <div class="boutons">
+    {suivante && <a class="bouton bouton--plein" href={`/strates/recette/${suivante.id}/`}>Session suivante : {suivante.titre}</a>}
+    <a class="bouton" href="/strates/recette/">Toutes les sessions</a>
+  </div>
+</Recette>
