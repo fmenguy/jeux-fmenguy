@@ -1,6 +1,6 @@
 {
   "maj": "2026-12-02",
-  "livraisons": "30 novembre, 1er et 2 décembre 2026",
+  "livraisons": "30 novembre, 1er, 2 et 3 décembre 2026",
   "ouvrirRecette": "Pour les parties de recette, ouvre le jeu par <a href=\"https://testeurs.strates-fmenguy.pages.dev/game.html?recette=1\">game.html?recette=1</a>, puis l'engrenage en haut (« Réglages et sauvegardes »), bouton <strong>Parties de recette</strong>. Repère la ligne (axe) et la colonne (âge), choisis le scénario dans le menu de la case s'il y en a plusieurs, puis <strong>Joueur</strong>. La partie remplace celle du navigateur et démarre en pause : Espace pour reprendre.",
   "horsLigne": [
     "Écran « Le village ne peut plus avancer » : aucune partie ne peut le provoquer, et les recettes en sont exemptées. Seul contrôle possible : il ne doit jamais surgir sur une partie saine.",
@@ -273,9 +273,9 @@
     },
     {
       "id": "pluie-lampadaires",
-      "titre": "La pluie selon les âges et les lampadaires",
-      "duree": 15,
-      "resume": "Livré le 2 décembre : en Exigeant seulement, la pluie a une règle par âge ; et les rues s’éclairent la nuit là où arrive le courant.",
+      "titre": "Pluie, lampadaires et ateliers vivants",
+      "duree": 18,
+      "resume": "Livré les 2 et 3 décembre : en Exigeant seulement, la pluie a une règle par âge ; les rues s’éclairent la nuit là où arrive le courant ; les ateliers qui produisent sortent leur étal et les cheminées fument quand on y vit.",
       "fiches": [
         {
           "id": "pluie-bronze",
@@ -362,6 +362,28 @@
           "sources": [
             "EVO-125.1",
             "site/street-lighting.js"
+          ]
+        },
+        {
+          "id": "ateliers-vivants",
+          "titre": "Les ateliers et les maisons vivent selon leur état",
+          "livre": "03/12",
+          "duree": 4,
+          "change": "Un atelier qui produit en ce moment sort un étal de caisses à la couleur de ce qu’il fabrique, qui disparaît quand il s’arrête. Une maison ne fume plus que si elle est habitée et qu’il fait froid (automne, hiver) ou nuit. Le linge prévu a été retiré : il coûtait trop cher en fluidité.",
+          "partie": "Parties de recette, colonne <strong>Industriel</strong>, scénario « Industriel avancé », <strong>Joueur</strong>. Puis colonne <strong>Fer</strong>, « Début du Fer », <strong>Joueur</strong>.",
+          "etapes": [
+            "À l’Industriel, repère l’étal devant le moulin pendant qu’il tourne.",
+            "Arrête la production du moulin depuis sa fiche : l’étal disparaît ; relance : il revient.",
+            "Au Fer, regarde les cheminées en plein jour d’été : pas de fumée ; passe en nuit : les maisons habitées fument, les vides non."
+          ],
+          "attendu": [
+            "On voit d’un coup d’œil quels ateliers travaillent.",
+            "La fumée dit où l’on vit et quand il fait froid."
+          ],
+          "ressenti": "Les étals se lisent-ils bien ? La fumée qui disparaît l’été en journée te manque-t-elle ? Quels autres signes de vie voudrais-tu (après les lampadaires et les étals) ?",
+          "sources": [
+            "EVO-125.3",
+            "site/workplace-details.js"
           ]
         }
       ]
