@@ -1,6 +1,6 @@
 {
   "maj": "2026-12-02",
-  "livraisons": "30 novembre et 1er décembre 2026",
+  "livraisons": "30 novembre, 1er et 2 décembre 2026",
   "ouvrirRecette": "Pour les parties de recette, ouvre le jeu par <a href=\"https://testeurs.strates-fmenguy.pages.dev/game.html?recette=1\">game.html?recette=1</a>, puis l'engrenage en haut (« Réglages et sauvegardes »), bouton <strong>Parties de recette</strong>. Repère la ligne (axe) et la colonne (âge), choisis le scénario dans le menu de la case s'il y en a plusieurs, puis <strong>Joueur</strong>. La partie remplace celle du navigateur et démarre en pause : Espace pour reprendre.",
   "horsLigne": [
     "Écran « Le village ne peut plus avancer » : aucune partie ne peut le provoquer, et les recettes en sont exemptées. Seul contrôle possible : il ne doit jamais surgir sur une partie saine.",
@@ -33,7 +33,11 @@
             "Le contour et le relief de l'île ne changent pas : c'est voulu, seules les ressources et les gisements varient."
           ],
           "ressenti": "Les îles se ressemblent-elles trop pour donner envie de rejouer ?",
-          "sources": ["EVO-221", "site/world-seed-view.js", "docs/systemes/TYPES-DE-CARTE.md"]
+          "sources": [
+            "EVO-221",
+            "site/world-seed-view.js",
+            "docs/systemes/TYPES-DE-CARTE.md"
+          ]
         },
         {
           "id": "points-de-reprise",
@@ -55,7 +59,12 @@
             "« Avant reprise » permet d'annuler le remplacement."
           ],
           "ressenti": "Le panneau se comprend-il sans explication ? « Strates », « Saisons » et « Mes points » sont-ils clairs ?",
-          "sources": ["EVO-227.1 à 227.3", "BUG-199", "BUG-200", "site/reprises-view.js"]
+          "sources": [
+            "EVO-227.1 à 227.3",
+            "BUG-199",
+            "BUG-200",
+            "site/reprises-view.js"
+          ]
         },
         {
           "id": "tresor-plein",
@@ -77,7 +86,11 @@
           ],
           "ressenti": "La cause se comprend-elle sans lire de documentation ?",
           "avertissement": "Le nombre de clics « + » nécessaires n'est pas connu : ajuste à l'œil.",
-          "sources": ["EVO-222", "site/trade-signal-view.js", "docs/systemes/COMPTOIR.md"]
+          "sources": [
+            "EVO-222",
+            "site/trade-signal-view.js",
+            "docs/systemes/COMPTOIR.md"
+          ]
         }
       ]
     },
@@ -105,7 +118,11 @@
             "Il arrive plus vite qu'à pied."
           ],
           "ressenti": "Le convoi paraît-il trop rapide, trop lent, ou juste ?",
-          "sources": ["EVO-228.8a", "EVO-228.8b", "docs/conception/PASSAGERS-TRAIN-VOITURE.md"]
+          "sources": [
+            "EVO-228.8a",
+            "EVO-228.8b",
+            "docs/conception/PASSAGERS-TRAIN-VOITURE.md"
+          ]
         },
         {
           "id": "gare-des-pommiers",
@@ -119,8 +136,12 @@
             "Lis le titre de la fiche et la ligne « reliée par la voie ».",
             "Clique sur l'autre Gare et lis le nom de la liaison."
           ],
-          "attendu": ["On lit « Gare des Pommiers », jamais « Gare de Les Pommiers »."],
-          "sources": ["BUG-202"]
+          "attendu": [
+            "On lit « Gare des Pommiers », jamais « Gare de Les Pommiers »."
+          ],
+          "sources": [
+            "BUG-202"
+          ]
         },
         {
           "id": "passagers-voiture",
@@ -140,7 +161,10 @@
             "Ils descendent au bord de la route la plus proche du chantier et construisent."
           ],
           "ressenti": "La voiture va-t-elle assez vite pour valoir le détour ?",
-          "sources": ["EVO-228.8a", "EVO-228.8b"]
+          "sources": [
+            "EVO-228.8a",
+            "EVO-228.8b"
+          ]
         },
         {
           "id": "vitesses-essence",
@@ -159,7 +183,11 @@
             "La voiture va plus vite sur goudron que sur terre."
           ],
           "ressenti": "Les véhicules vont-ils trop vite, trop lentement, ou juste ? L'essence est-elle trop chère ou trop abondante ?",
-          "sources": ["docs/conception/PASSAGERS-TRAIN-VOITURE.md", "site/content/cars.json", "site/content/petroleum.json"]
+          "sources": [
+            "docs/conception/PASSAGERS-TRAIN-VOITURE.md",
+            "site/content/cars.json",
+            "site/content/petroleum.json"
+          ]
         }
       ]
     },
@@ -188,7 +216,11 @@
           ],
           "ressenti": "« Déplacements » et la page « Transports » expliquent-ils clairement comment travailler plus loin ?",
           "avertissement": "La bulle « Un village travaille désormais à N cases… » ne se provoque pas à coup sûr en recette : si tu la vois passer, dis-le.",
-          "sources": ["EVO-229", "site/transport-view.js", "site/help.js"]
+          "sources": [
+            "EVO-229",
+            "site/transport-view.js",
+            "site/help.js"
+          ]
         },
         {
           "id": "talus-routes",
@@ -208,7 +240,12 @@
             "Des plateaux plats sous les bâtiments, des habitants posés sur la surface."
           ],
           "ressenti": "Les terrasses sont-elles plus belles que les anciennes marches ? Un à-coup en bougeant la caméra ?",
-          "sources": ["EVO-223", "EVO-224", "EVO-224.1", "BUG-197"]
+          "sources": [
+            "EVO-223",
+            "EVO-224",
+            "EVO-224.1",
+            "BUG-197"
+          ]
         },
         {
           "id": "navette-sans-fret",
@@ -223,9 +260,109 @@
             "Lis la description de la station (« Six passagers par course… »).",
             "Facultatif : charge « Navette et satellite » (même case) et vérifie que le satellite se prépare avec la réserve commune."
           ],
-          "attendu": ["Aucun fret proposé, plus aucune mention de « vingt unités de fret »."],
+          "attendu": [
+            "Aucun fret proposé, plus aucune mention de « vingt unités de fret »."
+          ],
           "ressenti": "Manque-t-il quelque chose depuis le retrait du fret ?",
-          "sources": ["EVO-228.7", "docs/systemes/NAVETTES-RAPIDES.md"]
+          "sources": [
+            "EVO-228.7",
+            "docs/systemes/NAVETTES-RAPIDES.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pluie-lampadaires",
+      "titre": "La pluie selon les âges et les lampadaires",
+      "duree": 15,
+      "resume": "Livré le 2 décembre : en Exigeant seulement, la pluie a une règle par âge ; et les rues s’éclairent la nuit là où arrive le courant.",
+      "fiches": [
+        {
+          "id": "pluie-bronze",
+          "titre": "Bronze : les chantiers sous l’averse",
+          "livre": "02/12",
+          "duree": 4,
+          "change": "En Exigeant, à partir du Bronze, un chantier sous une averse locale avance à 90 %. Une route au bord ou un logement à trois cases protègent. En Paisible, rien ne change.",
+          "partie": "Parties de recette, ligne <strong>Production</strong>, colonne <strong>Bronze</strong>, scénario « La pluie selon les âges », <strong>Joueur</strong>.",
+          "etapes": [
+            "Ouvre la fiche météo (en haut à droite) : elle dit « Averses : chantiers à 90 %, routes et logements protègent. »",
+            "Pose un petit chantier loin des maisons et attends qu’une averse passe dessus.",
+            "Compare à vue avec un chantier voisin d’une maison ou d’une route : celui-là n’est pas ralenti.",
+            "Ouvre le Guide, entrée « La pluie selon les âges » : seuls les âges atteints sont montrés."
+          ],
+          "attendu": [
+            "La règle se comprend en une ligne dans la fiche météo.",
+            "Le Guide n’annonce pas les âges futurs."
+          ],
+          "ressenti": "Le ralentissement se sent-il sans être pénible ? La règle est-elle lisible sans aller au Guide ?",
+          "sources": [
+            "EVO-205.2",
+            "site/weather-age-rules.js"
+          ]
+        },
+        {
+          "id": "pluie-ages",
+          "titre": "Fer, Renaissance, Industriel : terre humide, almanach, pluie grise",
+          "livre": "02/12",
+          "duree": 5,
+          "change": "Au Fer, un champ reste arrosé 60 s après l’averse. À la Renaissance, l’almanach annonce une saison pluvieuse dès qu’elle est tirée. À l’Industriel, la pluie n’arrose plus les champs à six cases d’une usine en marche (pluie grise).",
+          "partie": "Même case de recette, colonnes <strong>Fer</strong>, <strong>Renaissance</strong> puis <strong>Industriel</strong>, scénario « La pluie selon les âges ».",
+          "etapes": [
+            "Au Fer : la fiche météo dit « Terre humide : arrosage conservé 60 secondes. » ; après une averse, le compteur de champs arrosés ne retombe pas aussitôt.",
+            "À la Renaissance : la fiche météo annonce la prochaine saison pluvieuse avec son délai.",
+            "À l’Industriel : clique un jardin proche de la Fonderie pendant une averse : « Pluie grise : pas d’arrosage près des usines »."
+          ],
+          "attendu": [
+            "Chaque âge montre sa propre ligne dans la fiche météo.",
+            "La pluie grise se voit sur la fiche du champ et sur le plan."
+          ],
+          "ressenti": "Ces règles donnent-elles envie de placer ses champs autrement ?",
+          "sources": [
+            "EVO-205.2",
+            "site/rain-watering.js"
+          ]
+        },
+        {
+          "id": "pluie-moderne-spatial",
+          "titre": "Moderne et Spatial : radio et satellites",
+          "livre": "02/12",
+          "duree": 3,
+          "change": "Au Moderne, les prévisions à la radio suppriment le ralentissement des chantiers sous l’averse. Au Spatial, après le premier relevé orbital, les saisons pluvieuses ralentissent deux fois moins et la pluie grise disparaît.",
+          "partie": "Même case de recette, colonnes <strong>Moderne</strong> puis <strong>Spatial</strong>.",
+          "etapes": [
+            "Au Moderne : la fiche météo dit « Radio : les averses ne ralentissent plus les chantiers. »",
+            "Au Spatial : après le premier relevé orbital, la ligne « Satellites : retard saisonnier réduit de moitié, fin de la pluie grise. » apparaît."
+          ],
+          "attendu": [
+            "Les lignes changent avec l’âge et avec le relevé orbital."
+          ],
+          "sources": [
+            "EVO-205.2"
+          ]
+        },
+        {
+          "id": "lampadaires",
+          "titre": "Les rues s’éclairent là où arrive le courant",
+          "livre": "02/12",
+          "duree": 4,
+          "change": "Ta demande du 18 octobre : à l’Industriel, des lampadaires bordent les routes sous tension et s’allument la nuit, avec une flaque de lumière au sol ; une zone coupée reste noire. Avant l’électricité, des lanternes devant les lieux ouverts la nuit. Les poteaux du réseau se rangent sur le bas-côté, et le pavé a ses bordures.",
+          "partie": "Parties de recette, ligne <strong>Production</strong>, colonne <strong>Moderne</strong>, scénario « Distribution électrique », <strong>Joueur</strong>. Puis « Industriel avancé » pour comparer.",
+          "etapes": [
+            "Passe en nuit (icône de lune en bas à gauche).",
+            "Regarde les rues : les lampadaires sous tension brillent, avec une flaque au sol.",
+            "Coupe une liaison du réseau (bouton de la liaison dans la fiche du réseau) : les lampadaires de la zone s’éteignent.",
+            "Repasse en jour : plus aucune lueur.",
+            "Change la qualité graphique : en Haute, la lumière éclaire aussi les alentours."
+          ],
+          "attendu": [
+            "On voit d’un coup d’œil où arrive le courant.",
+            "Aucun lampadaire au milieu d’une route ni sur un bâtiment."
+          ],
+          "ressenti": "C’est ce que tu imaginais ? Trop ou pas assez de lumière, de lampadaires ? Quelle famille de détails ensuite : routes, ateliers vivants, enseignes ?",
+          "sources": [
+            "EVO-125.1",
+            "site/street-lighting.js"
+          ]
         }
       ]
     },
@@ -249,9 +386,14 @@
             "Pendant que l'équipage marche vers le port, clique sur la disquette (« Sauvegarder »).",
             "Reprends : le navire doit partir."
           ],
-          "attendu": ["Aucun message de sauvegarde refusée, le navire part normalement."],
+          "attendu": [
+            "Aucun message de sauvegarde refusée, le navire part normalement."
+          ],
           "avertissement": "Scénario long et pas garanti : le jeu peut choisir un autre équipier. Si tu n'y arrives pas en 6 minutes, coche « Pas testé ».",
-          "sources": ["BUG-205", "site/persistence.js"]
+          "sources": [
+            "BUG-205",
+            "site/persistence.js"
+          ]
         },
         {
           "id": "reprises-saisons",
@@ -265,8 +407,13 @@
             "Ouvre « Points de reprise » : la colonne « Saisons » liste les points du plus récent au plus ancien.",
             "Reprends depuis un point saisonnier et vérifie la saison et les réserves."
           ],
-          "attendu": ["Les points saisonniers apparaissent seuls et rechargent la bonne saison."],
-          "sources": ["EVO-227.2", "docs/systemes/REPRISES-AUTOMATIQUES.md"]
+          "attendu": [
+            "Les points saisonniers apparaissent seuls et rechargent la bonne saison."
+          ],
+          "sources": [
+            "EVO-227.2",
+            "docs/systemes/REPRISES-AUTOMATIQUES.md"
+          ]
         }
       ]
     }
