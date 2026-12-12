@@ -8,6 +8,79 @@
   ],
   "sessions": [
     {
+      "id": "embarcadere-recours-ressource",
+      "titre": "Embarcadère et bateaux, recours en cas de manque",
+      "duree": 14,
+      "resume": "Deux parties de recette pour le Port : un ponton de bois entre deux postes d'amarrage, des bateaux à la bonne échelle, puis le même Port en qualité Basse. Ensuite, une partie de fin de jeu où un chantier manque de verre : le jeu doit proposer le vrai recours au lieu de « récolter ».",
+      "fiches": [
+        {
+          "id": "embarcadere-bateaux",
+          "titre": "Le Port a un ponton, deux postes et des bateaux à l’échelle",
+          "livre": "12/12",
+          "duree": 8,
+          "change": "Le Port avance dans l'eau par un ponton de bois sur pilotis. Les deux bateaux s'amarrent de part et d'autre du ponton, écartés pour que les coques ne se touchent plus. Ils sont à l'échelle (le caboteur fait 2,1 cases de long, la caravelle 3,3, plus de deux fois la taille d'un colon adulte) et ont chacun leur modèle : barque pontée à une voile carrée pour le caboteur, coque haute sombre à trois mâts et fanion or pour la caravelle. De loin et en qualité Basse, le jeu les montre en simples volumes.",
+          "partie": "Parties de recette, ligne <strong>Mer</strong>, colonne <strong>Renaissance</strong>, scénario « Renaissance maritime » (menu de la case), <strong>Joueur</strong>. Le Port est en -50, -30 avec deux caravelles à quai. Pour voir le caboteur, reprends la même case avec le scénario « Port et bateaux » (« Faire partir le caboteur prêt à quai »), <strong>Joueur</strong>. La partie démarre en pause : Espace pour reprendre.",
+          "etapes": [
+            "Dans « Renaissance maritime », amène la caméra sur le Port (case -50, -30, sur la côte), puis rapproche-la jusqu'à voir le quai et l'eau de près.",
+            "Regarde le ponton : une passerelle de bois sur pilotis qui avance dans l'eau depuis le quai, d'une à trois cases selon la côte.",
+            "Regarde les deux caravelles à quai : une de chaque côté du ponton. Tourne autour pour vérifier que les coques ne se touchent ni ne se recouvrent, et que ni l'une ni l'autre ne mord sur la terre.",
+            "Compare une caravelle à un colon proche : elle doit paraître nettement plus grande que lui. Observe la coque haute et sombre, le liseré or, le château arrière, les trois mâts et le fanion. Les voiles sont serrées en ballots sous les vergues. À quai, les bateaux roulent doucement.",
+            "Reprends le temps, sélectionne le Port puis lance une caravelle en traversée (onglet Voyage). Suis-la au départ : les voiles se déploient en quittant le poste et la caravelle glisse vers la route sans saut, puis laisse un sillage derrière la poupe. À son retour, les voiles se serrent à nouveau.",
+            "Dézoome jusqu'à voir le village de loin : les bateaux deviennent de simples volumes (coque et gréement), sans trou ni clignotement.",
+            "Réglages, Options, Affichage, <strong>Qualité graphique</strong> : choisis <strong>Basse</strong>, puis rapproche-toi du Port. Les bateaux restent en volumes, même de près.",
+            "Reviens en qualité Haute (ou Auto), puis ouvre la case « Port et bateaux » : compare le caboteur, plus petit, aux bordages clairs et à voile carrée écrue, à une caravelle."
+          ],
+          "attendu": [
+            "Un ponton de bois visible entre deux postes d'amarrage, un bateau de chaque côté.",
+            "Les coques ne se touchent pas, aucune ne déborde sur la terre.",
+            "Les deux types de bateaux se distinguent d'un coup d'œil : le caboteur est une barque à un mât, la caravelle a trois mâts, un château arrière, un liseré or et un fanion.",
+            "En qualité Basse, ou en vue éloignée, les bateaux gardent leur forme en volumes sans disparaître."
+          ],
+          "ressenti": "Le Port fait-il enfin « port », avec une vraie jetée et des bateaux qui ont de la présence ? La caravelle te paraît-elle à la bonne taille par rapport aux colons et aux maisons ?",
+          "avertissement": "Dans « Renaissance maritime » la caméra ne se place peut-être pas d'elle-même sur le Port, d'où le repérage à la main à l'étape 1 (le scénario « Port et bateaux » a, lui, le Port comme point de focale). Le nom exact de l'onglet de traversée du Port et le réglage de qualité (Options, Affichage) sont tirés du code, pas vus à l'écran : si un libellé diffère, note-le. Dans l'Archipel (scénario « Caboteur à avirons au Fer », carte Archipel), le caboteur garde ses rames : facultatif, non détaillé ici.",
+          "sources": [
+            "EVO-143.1",
+            "site/port-placement.js",
+            "site/ship-model-files.js",
+            "site/maritime-world.js",
+            "docs/systemes/MARITIME-EMBARCADERE.md"
+          ]
+        },
+        {
+          "id": "recours-manque-verre",
+          "titre": "Un chantier à court de verre propose le vrai recours",
+          "livre": "11/12",
+          "duree": 6,
+          "change": "Quand un chantier manque d'une ressource qui ne se récolte pas (le verre, ici), le jeu ne propose plus « récolter » mais le vrai recours : verrier, route commerciale, traversée ou voyage céleste selon le cas. Il signale aussi quand l'Atelier mécanique ou l'Apothicairerie consomment le même stock que celui qu'attend le chantier.",
+          "partie": "Parties de recette, ligne <strong>Village et habitants</strong>, colonne <strong>Spatial</strong>, scénario « Fin de partie » (menu de la case), niveau <strong>Village vécu</strong> (pas Joueur : cette version a 20 verres en réserve et ne manque de rien). Ici le sable est épuisé, la réserve de verre est à 0 et le village a déjà une Distillerie, un Atelier mécanique, une Apothicairerie et une Verrerie.",
+          "etapes": [
+            "Reprends le temps si besoin. Dans la barre d'actions, ouvre <strong>Construire</strong> et trouve la <strong>Distillerie</strong> (elle coûte 30 pierres, 8 acier et 12 verres). Si elle n'est pas dans la catégorie affichée, passe par « Tout voir ».",
+            "Sélectionne le nom du bâtiment : sous le catalogue s'affichent les manques.",
+            "Lis le texte sur le verre : « Réunissez encore 12 verre. », puis les lignes qui suivent.",
+            "Vérifie le bouton qui accompagne le manque : le recours proposé n'est pas « Organiser la récolte ».",
+            "Clique ce bouton : le jeu t'amène à la traversée (le plan de l'île avec la destination, ou le Port sélectionné sur l'onglet de voyage).",
+            "Facultatif : ouvre l'Apothicairerie du village et repère, dans ses recettes, la demande de verre qui renvoie au même recours."
+          ],
+          "attendu": [
+            "Le manque se lit « Réunissez encore 12 verre. ».",
+            "Sous lui, deux lignes de partage de stock : « Le stock « Verre » alimente aussi l’Apothicairerie (remèdes). » et « Le stock « Verre » alimente aussi l’Atelier mécanique (modules de commande). ».",
+            "Puis la cause en amont : « Il manque un ingrédient à l’atelier du verrier (sable). ».",
+            "Le bouton est « Voir la traversée » (et non « Organiser la récolte »), parce que le sable est épuisé et que le verre vient désormais d'une traversée.",
+            "Un clic sur « Voir la traversée » ouvre le voyage vers les Anciens navigateurs."
+          ],
+          "ressenti": "Sais-tu tout de suite quoi faire pour avoir ce verre ? Les lignes sur l'Atelier mécanique et l'Apothicairerie t'expliquent-elles pourquoi le verre disparaît, ou ajoutent-elles du bruit ?",
+          "avertissement": "Les textes ci-dessus ont été relevés en rendant le catalogue de Construire sur cette sauvegarde, pas à l'écran : l'ordre des lignes et la mise en page peuvent varier. Le bouton « Ouvrir la route commerciale » (comptoir fondé) et « Carte céleste » (voyage céleste) n'apparaissent que dans d'autres situations, ni l'un ni l'autre n'est attendu ici. Le chemin exact dans Construire (catégorie de la Distillerie) n'est pas vérifié : dis-moi s'il faut ajuster la fiche.",
+          "sources": [
+            "BUG-228",
+            "site/resource-remedies.js",
+            "site/resource-remedy-view.js",
+            "site/construction.js",
+            "docs/systemes/PRODUCTION.md"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gisements-feu-eclaireur",
       "titre": "Gisements épuisés, Feu de camp et éclaireur",
       "duree": 16,
