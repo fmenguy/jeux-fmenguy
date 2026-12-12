@@ -1,12 +1,143 @@
 {
-  "maj": "2026-12-02",
-  "livraisons": "30 novembre, 1er, 2 et 3 décembre 2026",
+  "maj": "2026-12-12",
+  "livraisons": "30 novembre, 1er, 2 et 3 décembre, 4 au 6 décembre 2026",
   "ouvrirRecette": "Pour les parties de recette, ouvre le jeu par <a href=\"https://testeurs.strates-fmenguy.pages.dev/game.html?recette=1\">game.html?recette=1</a>, puis l'engrenage en haut (« Réglages et sauvegardes »), bouton <strong>Parties de recette</strong>. Repère la ligne (axe) et la colonne (âge), choisis le scénario dans le menu de la case s'il y en a plusieurs, puis <strong>Joueur</strong>. La partie remplace celle du navigateur et démarre en pause : Espace pour reprendre.",
   "horsLigne": [
     "Écran « Le village ne peut plus avancer » : aucune partie ne peut le provoquer, et les recettes en sont exemptées. Seul contrôle possible : il ne doit jamais surgir sur une partie saine.",
     "Âge industriel plus tardif en Exigeant : c'est une mesure de machine sur un parcours entier, elle ne tient pas dans une pause."
   ],
   "sessions": [
+    {
+      "id": "gisements-feu-eclaireur",
+      "titre": "Gisements épuisés, Feu de camp et éclaireur",
+      "duree": 16,
+      "resume": "Une seule partie de recette pour toute la session. Un gisement vide se voit en gravats, on bâtit et on trace dessus, et le Feu de camp a désormais sa propre silhouette. Puis un coup d'œil à l'éclaireur au milieu d'une foule d'inactifs.",
+      "fiches": [
+        {
+          "id": "gisement-epuise-bati",
+          "titre": "On bâtit sur un gisement épuisé, le bâtiment l’absorbe",
+          "livre": "04/12",
+          "duree": 5,
+          "change": "Un gisement de pierre, de cuivre, d'étain, de fer ou de sable vidé de sa ressource ne bloque plus la pose. Il se voit en gravats bas, et le bâtiment posé dessus le fait disparaître. Un gisement encore plein, lui, est toujours protégé.",
+          "partie": "Parties de recette, ligne <strong>Village et habitants</strong>, colonne <strong>Industriel</strong>, scénario « Entraide locale » (menu de la case), <strong>Joueur</strong>. Si le menu propose plusieurs scénarios, prends bien « Entraide locale ». La partie démarre en pause : Espace pour reprendre.",
+          "etapes": [
+            "Repère près du Foyer des lits de gravats bas, couleur de la roche (pierre grise, cuivre, étain). Il y en a plusieurs à cinq ou six cases du Foyer.",
+            "Clique sur l'un d'eux : la fiche s'intitule « Gisement épuisé ».",
+            "Ouvre <strong>Construire</strong>, puis choisis le <strong>Feu de camp</strong> (4 bois, 2 pierres) et pose-le sur ces gravats : la pose est acceptée. Reprends le temps pour que les bâtisseurs avancent.",
+            "Les gravats ne sont plus visibles sous le chantier, puis sous le feu une fois fini.",
+            "Contre-épreuve : cherche un gisement qui a encore de la ressource (le sable, par exemple, à une dizaine de cases du Foyer) et essaie d'y poser un Feu de camp.",
+            "Facultatif : il n'existe aucun bouton <strong>Dégager la case</strong> sur un gisement épuisé, c'est voulu, puisqu'il n'y a rien à dégager."
+          ],
+          "attendu": [
+            "Le Feu de camp se pose sur le gisement épuisé, sans refus.",
+            "Sur le gisement plein, la pose est refusée avec « Préservez cette ressource et choisissez une case libre. »",
+            "Les gravats ne laissent aucune trace une fois le bâtiment posé."
+          ],
+          "ressenti": "Les gravats se lisent-ils comme « terrain vide, on peut y aller » ? Faut-il un indice de plus ?",
+          "avertissement": "Le message exact du refus de dégagement (« Ce gisement épuisé ne gêne pas : on peut bâtir dessus. ») existe dans le code, mais comme le bouton n'est pas proposé, il ne s'affiche jamais à l'écran. On ne peut donc pas le constater en jeu.",
+          "sources": [
+            "BUG-215",
+            "site/placement.js",
+            "site/landscaping.js",
+            "docs/systemes/EMPRISES.md"
+          ]
+        },
+        {
+          "id": "fiche-gisement-epuise",
+          "titre": "La fiche d’un gisement épuisé reste sobre",
+          "livre": "04/12",
+          "duree": 2,
+          "change": "La fiche d'un gisement vide ne montre que son titre, sa description et Recentrer. Plus de commandes de récolte ni de quantité disponible, qui n'avaient aucun sens.",
+          "partie": "La même partie « Entraide locale ».",
+          "etapes": [
+            "Clique sur un gisement épuisé (gravats) : lis le titre « Gisement épuisé » et la description (« Ce gisement est vide et ne se renouvelle pas. On peut bâtir dessus. »).",
+            "Vérifie qu'il n'y a ni « Exploiter en priorité », ni « Ne pas exploiter », ni « Récolte automatique », ni section « QUANTITÉ DISPONIBLE ». Seul <strong>Recentrer</strong> reste.",
+            "Contre-épreuve : clique sur un gisement plein (le sable ou la pierre un peu plus loin) : les trois commandes de récolte et la quantité y sont toujours."
+          ],
+          "attendu": [
+            "Fiche épuisée : titre, description, Recentrer.",
+            "Fiche pleine : inchangée, avec les trois commandes de récolte."
+          ],
+          "sources": [
+            "BUG-221",
+            "site/ui.js",
+            "docs/systemes/RESSOURCES-FINIES.md"
+          ]
+        },
+        {
+          "id": "routes-sur-gisement-epuise",
+          "titre": "Une route ou une voie se trace sur un gisement épuisé",
+          "livre": "04/12",
+          "duree": 4,
+          "change": "Une route, et une voie ferrée, qui passent sur un gisement épuisé l'absorbent, comme un bâtiment. Un gisement plein bloque toujours le tracé.",
+          "partie": "La même partie « Entraide locale », qui a déjà le chemin de fer (deux Gares).",
+          "etapes": [
+            "Dans la barre d'actions, <strong>Tracer une route</strong>. Pose un départ sur une case libre de terre, puis une arrivée de l'autre côté d'un lit de gravats, de sorte que le tracé passe dessus.",
+            "Le tracé est accepté. Clique <strong>Construire</strong> : une fois la route posée, les gravats ont disparu sous elle.",
+            "Refais un tracé qui passe sur un gisement plein (le sable) : le tracé est refusé avec « Le tracé doit contourner les bâtiments et les ressources. »",
+            "Facultatif : <strong>Tracer une voie ferrée</strong> depuis la Gare proche de la case -2, 6 vers les gravats d'étain voisins (vers la case 2, 6). Accepté, puis <strong>Poser la voie</strong> ; sur un gisement plein : « La voie doit contourner les bâtiments et les ressources. »"
+          ],
+          "attendu": [
+            "Un gisement épuisé n'empêche ni la route ni la voie, et disparaît sous elles.",
+            "Un gisement plein les refuse avec le message du tracé."
+          ],
+          "avertissement": "La liaison électrique, qui suit la même règle, n'a pas de tracé libre à la main : le jeu propose lui-même la liaison. Elle n'est pas testée ici.",
+          "sources": [
+            "BUG-225",
+            "site/roads.js",
+            "site/railway.js",
+            "site/power-grid-commands.js"
+          ]
+        },
+        {
+          "id": "feu-de-camp-bivouac",
+          "titre": "Le Feu de camp n’a plus l’air d’un petit Foyer",
+          "livre": "05/12",
+          "duree": 3,
+          "change": "Le Feu de camp a sa propre silhouette de bivouac : un disque de terre battue, trois bûches dressées en tipi, deux rondins couchés face à face, des flammes plus basses et une lumière plus courte. Le Foyer garde son cercle de pierres, il n'a pas changé.",
+          "partie": "La même partie « Entraide locale » (Industriel), avec le Feu de camp posé à la fiche 1. Pour voir les deux feux à l'âge de pierre : Parties de recette, ligne <strong>Village et habitants</strong>, colonne <strong>Pierre</strong>, « Premiers foyers », <strong>Joueur</strong>.",
+          "etapes": [
+            "Rapproche la caméra du Feu de camp, puis du Foyer, et compare de jour : le Foyer a une fosse bordée d'un cercle de neuf pierres, le Feu de camp n'a aucune pierre, seulement de la terre sombre, des bûches en tipi et deux rondins.",
+            "Bascule en nuit à la main (icône de lune) : le Feu de camp éclaire un cercle plus petit que le Foyer, flammes et fumée animées.",
+            "Âges : le Foyer est le cœur du village dès le début, à la Pierre. Le Feu de camp est constructible dès la Pierre aussi (« Premiers foyers » : pose-en un avec 4 bois et 2 pierres). À partir du Bronze, le Foyer gagne en plus quatre petits blocs de bois autour de sa fosse, que le Feu de camp n'a jamais."
+          ],
+          "attendu": [
+            "On distingue le Feu de camp du Foyer d'un coup d'œil, même de loin.",
+            "Seul le Foyer a le cercle de pierres. Les rondins ne se voient que sur le Feu de camp."
+          ],
+          "ressenti": "Se lit-il bien comme « bivouac, on s'y repose » ? Le contraste avec le Foyer est-il assez net à la hauteur de caméra habituelle ?",
+          "sources": [
+            "EVO-231",
+            "site/world.js",
+            "docs/systemes/VILLAGES-ET-PLAN.md"
+          ]
+        },
+        {
+          "id": "eclaireur-fige",
+          "titre": "L’éclaireur ne reste plus figé au milieu des inactifs",
+          "livre": "04/12",
+          "duree": 4,
+          "change": "Un éclaireur pouvait rester immobile, sans chemin, collé à des colons inactifs (réserve pleine, en attente). Les inactifs lui laissent à nouveau la place, sans perdre les autres correctifs de déplacement.",
+          "partie": "La même partie « Entraide locale » : l'éclaireur est Thomas le barbu, entouré d'une quarantaine d'habitants dont une vingtaine en attente.",
+          "etapes": [
+            "Reprends le temps, accélère un peu si tu veux, puis trouve Thomas le barbu (métier Éclaireur) parmi les habitants.",
+            "Clique sur lui : sa fiche dit « Relève les terres et repère les ressources ». Regarde-le pendant deux à trois minutes de jeu.",
+            "Observe s'il avance vers un lieu à explorer ou s'il reste planté au même endroit. Un éclaireur qui s'arrête parce qu'il arrive est normal, un éclaireur qui ne bouge plus du tout est le défaut."
+          ],
+          "attendu": [
+            "Il avance, explore, change de position au fil des minutes.",
+            "Aucun colon inactif ne le bloque."
+          ],
+          "ressenti": "Les colons inactifs s'écartent-ils naturellement, ou voit-on des gestes bizarres, des à-coups ?",
+          "avertissement": "Le défaut n'apparaissait que dans un groupe dense, quand l'éclaireur passait tout près d'inactifs. Dans cette partie, il part vite loin du village : si tu ne le vois jamais frôler des inactifs, c'est un « rien vu », pas une preuve. Note-le tel quel.",
+          "sources": [
+            "BUG-224",
+            "site/navigation.js",
+            "site/activity.js"
+          ]
+        }
+      ]
+    },
     {
       "id": "ile-reprises-tresor",
       "titre": "Île, points de reprise et Trésor",
